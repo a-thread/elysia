@@ -42,7 +42,13 @@ const signIn = async (email: string, password: string) => {
 
 const signUp = async (email: string, password: string) => {
   return await supabaseWithAbort.request("signUp", async (client) => {
-    const { error } = await client.auth.signUp({ email, password });
+    // Without a redirect, Supabase uses the shared project's Site URL, and the auth-email
+    // hook can't tell the email is Elysia's.
+    const { error } = await client.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: `${window.location.origin}/elysia/` },
+    });
     if (error) throw new Error(`Failed to sign up: ${error.message}`);
   });
 };

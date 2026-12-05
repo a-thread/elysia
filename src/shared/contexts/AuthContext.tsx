@@ -15,6 +15,8 @@ interface AuthContextType {
   authHasBeenChecked: boolean;
 }
 
+const JOIN_RETRY_MS = 60_000;
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 interface AuthProviderProps {
@@ -55,6 +57,25 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   useEffect(() => {
     setIsAuthenticated(!!user);
   }, [user]);
+
+  // Logins are shared with other apps, so an account only joins Elysia by opening it.
+  const userId = user?.id;
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    const join = () => {
+      UserService.joinElysia().catch((error) => {
+        console.error(error);
+        if (active) retry = setTimeout(join, JOIN_RETRY_MS);
+      });
+    };
+    join();
+    return () => {
+      active = false;
+      clearTimeout(retry);
+    };
+  }, [userId]);
 
   return (
     <AuthContext.Provider value={{ user, isAuthenticated, authHasBeenChecked }}>

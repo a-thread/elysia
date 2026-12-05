@@ -20,6 +20,7 @@ the live database was created by hand from these statements, not via `supabase d
 | `20261005000013_user_settings_lichen.sql` | `user_settings.lichen_enabled` (opt-in to keeping the shopping list in a Lichen note) |
 | `20261005000014_shopping_list_source_group.sql` | `shopping_list_items.source_group` (the recipe ingredient group an item came from); apply before deploying the app version that sends it |
 | `20261005000015_user_settings_show_nutrition.sql` | `user_settings.show_nutrition` (default on): hide nutrition facts, and with them the Tern connection |
+| `20261005000016_own_user_list.sql` | stops copying every sign-up in the shared project into `elysia.users` and removes people who have nothing in Elysia. The app adds whoever opens it signed in (`join_elysia` RPC), so deploy it in the same release |
 
 `data/recipe_nutrition.sql` is a one-off (not a migration): estimated nutrition for the recipes that
 existed in October 2026. `export_recipes_for_nutrition.sql` produces the JSON used to make it.

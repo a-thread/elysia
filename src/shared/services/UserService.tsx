@@ -53,6 +53,14 @@ const signUp = async (email: string, password: string) => {
   });
 };
 
+/** Adds the signed-in user to Elysia's user list, or updates their email on it. */
+const joinElysia = async () => {
+  return await supabaseWithAbort.request("joinElysia", async (client) => {
+    const { error } = await client.rpc("join_elysia");
+    if (error) throw new Error(`Failed to join Elysia: ${error.message}`);
+  });
+};
+
 const resetPassword = async (email: string, redirectTo: string) => {
   return await supabaseWithAbort.request("resetPassword", async (client) => {
     const { error } = await client.auth.resetPasswordForEmail(email, {
@@ -106,6 +114,7 @@ export const UserService = {
   signInWithProvider,
   signUp,
   signOut,
+  joinElysia,
   resetPassword,
   updatePassword,
   getSession,

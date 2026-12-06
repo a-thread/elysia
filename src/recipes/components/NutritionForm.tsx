@@ -54,7 +54,7 @@ const NutritionForm: React.FC<NutritionFormProps> = ({ nutrition, onChange }) =>
         Nutrition (per serving)
       </h2>
       <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-        Optional. Used by Tern. Fill in all four values, or clear them all to remove
+        Optional. Fill in all four values, or clear them all to remove
         nutrition.
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">

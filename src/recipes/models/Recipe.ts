@@ -3,7 +3,7 @@ import { IdTitle } from "@shared/models/Tag";
 import { TitleDescriptionImgUrl } from "@shared/models/TitleDescriptionImgUrl";
 import { Permission } from "@shared/models/Permission";
 
-/** Per-serving nutrition; `tier` is the NOVA food class (1-4) that Tern uses. */
+/** Per-serving nutrition; `tier` is the NOVA food class (1-4). */
 export interface RecipeNutrition {
     calories: number;
     protein: number;

@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "@shared/components/Toast";
 import { Button } from "@shared/components/Buttons";
 import { UserService } from "@shared/services/UserService";
-import { FaGoogle, FaGithub } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import AuthLayout from "@shared/components/AuthLayout";
 import { FieldLabel, fieldClasses } from "@shared/components/FormField";
@@ -58,7 +58,7 @@ const SignIn: React.FC = () => {
     }
   };
 
-  const handleOAuthLogin = async (provider: "google" | "github") => {
+  const handleOAuthLogin = async (provider: "github") => {
     try {
       setIsOAuthLoading(provider);
       await UserService.signInWithProvider(provider);
@@ -131,15 +131,6 @@ const SignIn: React.FC = () => {
       </div>
 
       <div className="flex gap-2">
-        <Button
-          btnType="secondary"
-          className="flex-1 flex items-center justify-center"
-          onClick={() => handleOAuthLogin("google")}
-          isLoading={isOAuthLoading === "google"}
-          aria-label="Continue with Google"
-        >
-          <FaGoogle className="h-5 w-5" />
-        </Button>
         <Button
           btnType="secondary"
           className="flex-1 flex items-center justify-center"

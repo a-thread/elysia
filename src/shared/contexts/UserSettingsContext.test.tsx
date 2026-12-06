@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 const useAuth = vi.fn();
 vi.mock("@shared/contexts/AuthContext", () => ({ useAuth: () => useAuth() }));
 vi.mock("@shared/services/UserSettingsService", () => ({
-  DEFAULT_USER_SETTINGS: { show_nutrition: true, tern_enabled: false, lichen_enabled: false },
+  DEFAULT_USER_SETTINGS: { show_nutrition: true, lichen_enabled: false },
   default: { get: vi.fn(), update: vi.fn() },
 }));
 
@@ -30,7 +30,6 @@ describe("UserSettingsContext", () => {
 
     expect(result.current.settings).toEqual({
       show_nutrition: true,
-      tern_enabled: false,
       lichen_enabled: false,
     });
     expect(result.current.loading).toBe(false);
@@ -40,17 +39,16 @@ describe("UserSettingsContext", () => {
   it("loads the signed-in user's settings", async () => {
     useAuth.mockReturnValue({ user: { id: "u1" } });
     vi.mocked(UserSettingsService.get).mockResolvedValue({
-      show_nutrition: true,
-      tern_enabled: true,
-      lichen_enabled: false,
+      show_nutrition: false,
+      lichen_enabled: true,
     });
 
     const { result } = renderHook(() => useUserSettings(), { wrapper });
 
     expect(result.current.loading).toBe(true);
     await waitFor(() => expect(result.current.loading).toBe(false));
-    expect(result.current.settings.tern_enabled).toBe(true);
-    expect(result.current.settings.lichen_enabled).toBe(false);
+    expect(result.current.settings.show_nutrition).toBe(false);
+    expect(result.current.settings.lichen_enabled).toBe(true);
   });
 
   it("keeps the defaults when loading fails", async () => {
@@ -61,14 +59,13 @@ describe("UserSettingsContext", () => {
     const { result } = renderHook(() => useUserSettings(), { wrapper });
 
     await waitFor(() => expect(result.current.loading).toBe(false));
-    expect(result.current.settings.tern_enabled).toBe(false);
+    expect(result.current.settings.show_nutrition).toBe(true);
   });
 
   it("saves a change, updating only that setting; a failed save leaves settings alone", async () => {
     useAuth.mockReturnValue({ user: { id: "u1" } });
     vi.mocked(UserSettingsService.get).mockResolvedValue({
-      show_nutrition: true,
-      tern_enabled: true,
+      show_nutrition: false,
       lichen_enabled: false,
     });
     vi.mocked(UserSettingsService.update).mockResolvedValueOnce({ lichen_enabled: true });
@@ -79,15 +76,14 @@ describe("UserSettingsContext", () => {
     await act(() => result.current.updateSettings({ lichen_enabled: true }));
     expect(UserSettingsService.update).toHaveBeenCalledWith("u1", { lichen_enabled: true });
     expect(result.current.settings).toEqual({
-      show_nutrition: true,
-      tern_enabled: true,
+      show_nutrition: false,
       lichen_enabled: true,
     });
 
     vi.mocked(UserSettingsService.update).mockRejectedValueOnce(new Error("boom"));
-    await expect(act(() => result.current.updateSettings({ tern_enabled: false }))).rejects.toThrow(
+    await expect(act(() => result.current.updateSettings({ show_nutrition: true }))).rejects.toThrow(
       "boom",
     );
-    expect(result.current.settings.tern_enabled).toBe(true);
+    expect(result.current.settings.show_nutrition).toBe(false);
   });
 });

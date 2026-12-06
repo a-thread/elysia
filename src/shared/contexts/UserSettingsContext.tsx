@@ -16,7 +16,7 @@ interface UserSettingsContextType {
   settings: UserSettings;
   /** True until the signed-in user's settings have been loaded (or failed to). */
   loading: boolean;
-  /** Save changes to the settings (e.g. connect or disconnect Tern or Lichen). Throws if it could not be saved. */
+  /** Save changes to the settings (e.g. connect or disconnect Lichen). Throws if it could not be saved. */
   updateSettings: (changes: Partial<UserSettings>) => Promise<void>;
 }
 

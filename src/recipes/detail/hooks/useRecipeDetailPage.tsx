@@ -1,6 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "@shared/contexts/AuthContext";
-import { useUserSettings } from "@shared/contexts/UserSettingsContext";
 import { useShowNutrition } from "@shared/hooks/useShowNutrition";
 import { useToast } from "@shared/components/Toast";
 import {
@@ -9,7 +8,6 @@ import {
 } from "@shared/components/Modals";
 import RecipeService from "@recipes/services/RecipeService";
 import generateRecipePDF from "@recipes/utils/PdfGenerator";
-import TernService, { TernSendError } from "@recipes/services/TernService";
 import ShoppingListService from "@shopping-list/services/ShoppingListService";
 import { useLichenSync } from "@shopping-list/hooks/useLichenSync";
 import { useShareableEntity } from "@shared/hooks/useShareableEntity";
@@ -25,7 +23,6 @@ export const useRecipeDetailPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { settings } = useUserSettings();
   const showNutrition = useShowNutrition();
   const syncToLichen = useLichenSync();
   const toast = useToast();
@@ -125,28 +122,6 @@ export const useRecipeDetailPage = () => {
     }
   };
 
-  const sendToTern = async () => {
-    if (!recipe) return;
-    console.log(recipe);
-    try {
-      await TernService.sendRecipe(recipe);
-      toast.success("Sent to Tern. Find it under your saved meals.");
-    } catch (error) {
-      const reason = error instanceof TernSendError ? error.reason : "failed";
-      if (reason === "name-taken") {
-        toast.error(
-          "You already have a different meal with this name in Tern.",
-        );
-      } else if (reason === "unavailable") {
-        toast.error("Tern isn't available for your account.");
-      } else if (reason === "no-nutrition") {
-        toast.error("This recipe has no nutrition yet.");
-      } else {
-        console.error("Error sending recipe to Tern:", error);
-        toast.error("Failed to send to Tern. Please try again.");
-      }
-    }
-  };
 
   return {
     recipe,
@@ -161,9 +136,6 @@ export const useRecipeDetailPage = () => {
     exportRecipe,
     addToShoppingList,
     showNutrition,
-    canSendToTern:
-      !!user && showNutrition && settings.tern_enabled && !!recipe?.nutrition,
-    sendToTern,
     ...share,
   };
 };

@@ -1,6 +1,6 @@
 import { RecipeNutrition } from "@recipes/models/Recipe";
 
-/** NOVA class used when a source (e.g. the scraper) gives no tier; Tern lets the user change it. */
+/** NOVA class used when a source (e.g. the scraper) gives no tier. */
 export const DEFAULT_NUTRITION_TIER = 3;
 
 const isNonNegativeNumber = (n: unknown): n is number =>

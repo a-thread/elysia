@@ -26,8 +26,6 @@ const Recipe: React.FC = () => {
     exportRecipe,
     addToShoppingList,
     showNutrition,
-    canSendToTern,
-    sendToTern,
     isPublic,
     publicPermission,
     sharedUsers,
@@ -49,7 +47,6 @@ const Recipe: React.FC = () => {
           canEdit={canEdit}
           isOwner={isOwner}
           isAuthenticated={isAuthenticated}
-          canSendToTern={canSendToTern}
           isPublic={isPublic}
           publicPermission={publicPermission}
           sharedUsers={sharedUsers}
@@ -58,7 +55,6 @@ const Recipe: React.FC = () => {
           onAddTags={addTags}
           onAddToCollection={addToCollection}
           onAddToShoppingList={addToShoppingList}
-          onSendToTern={sendToTern}
           onExport={exportRecipe}
           onTogglePublicShare={toggleIsPublic}
           onSetPublicPermission={setPublicPermission}

@@ -5,18 +5,16 @@ import { useUserSettings } from "@shared/contexts/UserSettingsContext";
 import { UserSettings } from "@shared/services/UserSettingsService";
 import { syncShoppingListToLichen } from "@shopping-list/services/ShoppingListLichenSync";
 
-type Toggle = "nutrition" | "tern" | "lichen";
+type Toggle = "nutrition" | "lichen";
 
 const SETTING_KEY: Record<Toggle, keyof UserSettings> = {
   nutrition: "show_nutrition",
-  tern: "tern_enabled",
   lichen: "lichen_enabled",
 };
 
 const message = (toggle: Toggle, on: boolean): string => {
   if (toggle === "nutrition") return on ? "Nutrition facts shown." : "Nutrition facts hidden.";
-  const name = toggle === "tern" ? "Tern" : "Lichen";
-  return on ? `Connected to ${name}.` : `Disconnected from ${name}.`;
+  return on ? "Connected to Lichen." : "Disconnected from Lichen.";
 };
 
 /** Composed settings page hook: current settings plus the page's own intents. */
@@ -55,12 +53,10 @@ export const useSettingsPage = () => {
 
   return {
     showNutrition: settings.show_nutrition,
-    ternEnabled: settings.tern_enabled,
     lichenEnabled: settings.lichen_enabled,
     loading,
     saving,
     toggleNutrition: () => toggle("nutrition"),
-    toggleTern: () => toggle("tern"),
     toggleLichen: () => toggle("lichen"),
   };
 };

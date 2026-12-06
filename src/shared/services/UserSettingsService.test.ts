@@ -28,13 +28,12 @@ describe("UserSettingsService", () => {
 
   it("loads the signed-in user's settings row", async () => {
     maybeSingle.mockResolvedValue({
-      data: { show_nutrition: false, tern_enabled: true, lichen_enabled: true },
+      data: { show_nutrition: false, lichen_enabled: true },
       error: null,
     });
 
     await expect(UserSettingsService.get("u1")).resolves.toEqual({
       show_nutrition: false,
-      tern_enabled: true,
       lichen_enabled: true,
     });
     expect(from).toHaveBeenCalledWith("user_settings");
@@ -48,12 +47,11 @@ describe("UserSettingsService", () => {
   });
 
   it("fills in defaults for settings missing from the row", async () => {
-    maybeSingle.mockResolvedValue({ data: { tern_enabled: true }, error: null });
+    maybeSingle.mockResolvedValue({ data: { lichen_enabled: true }, error: null });
 
     await expect(UserSettingsService.get("u1")).resolves.toEqual({
       show_nutrition: true,
-      tern_enabled: true,
-      lichen_enabled: false,
+      lichen_enabled: true,
     });
   });
 
@@ -72,14 +70,14 @@ describe("UserSettingsService", () => {
       expect.objectContaining({ user_id: "u1", lichen_enabled: true }),
       { onConflict: "user_id" },
     );
-    expect(upsert.mock.calls[0][0]).not.toHaveProperty("tern_enabled");
+    expect(upsert.mock.calls[0][0]).not.toHaveProperty("show_nutrition");
   });
 
   it("throws when saving fails", async () => {
     upsert.mockResolvedValue({ error: { message: "boom" } });
 
     await expect(
-      UserSettingsService.update("u1", { tern_enabled: false }),
+      UserSettingsService.update("u1", { show_nutrition: false }),
     ).rejects.toThrow("Failed to save settings.");
   });
 });

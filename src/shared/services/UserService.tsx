@@ -94,7 +94,7 @@ const getRedirectURL = () => {
 }
 
 const signInWithProvider = async (
-  provider: "google" | "github",
+  provider: "github",
 ) => {
   return await supabaseWithAbort.request(`signInWith${provider}`, async (client) => {
     const { data, error } = await client.auth.signInWithOAuth({

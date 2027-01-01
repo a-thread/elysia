@@ -1,6 +1,9 @@
 import React, { useState, FormEvent, ChangeEvent } from "react";
 import { Button } from "../../Buttons";
-import { importRecipeFromImages } from "./RecipeScraperService";
+import {
+  importRecipeFromImages,
+  scraperErrorMessage,
+} from "./RecipeScraperService";
 import { useNavigate } from "react-router-dom";
 import { FieldLabel } from "@shared/components/FormField";
 
@@ -34,7 +37,10 @@ const ImageInputForm: React.FC<ImageInputFormProps> = ({ onClose }) => {
       onClose();
     } catch (error) {
       setError(
-        "Failed to read the recipe from those photos. Please check the images and try again.",
+        scraperErrorMessage(
+          error,
+          "Failed to read the recipe from those photos. Please check the images and try again.",
+        ),
       );
     } finally {
       setIsLoading(false);

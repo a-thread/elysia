@@ -1,6 +1,9 @@
 import React, { useState, FormEvent, ChangeEvent } from "react";
 import { Button } from "../../Buttons";
-import { importRecipesFromPdf } from "./RecipeScraperService";
+import {
+  importRecipesFromPdf,
+  scraperErrorMessage,
+} from "./RecipeScraperService";
 import { useNavigate } from "react-router-dom";
 import { FieldLabel } from "@shared/components/FormField";
 
@@ -32,7 +35,10 @@ const PdfInputForm: React.FC<PdfInputFormProps> = ({ onClose }) => {
       onClose();
     } catch (error) {
       setError(
-        "Failed to read recipes from that PDF. Please check the file and try again."
+        scraperErrorMessage(
+          error,
+          "Failed to read recipes from that PDF. Please check the file and try again.",
+        ),
       );
     } finally {
       setIsLoading(false);

@@ -1,6 +1,9 @@
 import React, { useState, FormEvent, ChangeEvent } from "react";
 import { Button } from "../../Buttons";
-import { getRecipeFromScraper } from "./RecipeScraperService";
+import {
+  getRecipeFromScraper,
+  scraperErrorMessage,
+} from "./RecipeScraperService";
 import { useNavigate } from "react-router-dom";
 import { FieldLabel, fieldClasses } from "@shared/components/FormField";
 
@@ -26,7 +29,10 @@ const UrlInputForm: React.FC<UrlInputFormProps> = ({
       onClose();
     } catch (error) {
       setError(
-        "Failed to fetch the recipe. Please check the URL and try again."
+        scraperErrorMessage(
+          error,
+          "Failed to fetch the recipe. Please check the URL and try again.",
+        ),
       );
     } finally {
       setIsLoading(false);
